@@ -1,7 +1,7 @@
 [project]
-name = "whisper-on-mac"
+name = "wom-cli"
 version = "0.1.0"
-description = ""
+description = "Run OpenAI Whisper on macOS with MPS acceleration (fixing sparse tensor issues)"
 authors = [
     {name = "Mux",email = "muxxum65536@gmail.com"}
 ]
@@ -10,9 +10,13 @@ requires-python = ">=3.11"
 dependencies = [
     "torch (>=2.5.1,<3.0.0)",
     "torchaudio (>=2.5.1,<3.0.0)",
-    "torchvision (>=0.20.1,<0.21.0)"
+    "torchvision (>=0.20.1,<0.21.0)",
+    "openai-whisper (>=20231117)",
+    "rich (>=13.0.0)"
 ]
 
+[tool.poetry.scripts]
+wom = "wom.cli:main"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
